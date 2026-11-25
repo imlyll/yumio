@@ -7,8 +7,8 @@ import {
     TouchableOpacity,
 } from "react-native"
 
-// Expo
-import { router } from "expo-router";
+// React Navigation
+import { useNavigation } from "@react-navigation/native";
 
 // Custom Components
 import { CustomButton } from "../../../components/CustomButton/CustomButton";
@@ -20,10 +20,11 @@ import { ArrowBackIcon } from "../../../components/icons/ArrowBackIcon";
 import { colors } from "../../../constants/color";
 
 export const VerifyCodeScreen = () => {
+    const navigation = useNavigation();
     return (
         <View style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity  onPress={() => router.back()}>
+                <TouchableOpacity  onPress={() => navigation.goBack()}>
                     <ArrowBackIcon />
                 </TouchableOpacity>
             </View>
@@ -42,7 +43,7 @@ export const VerifyCodeScreen = () => {
                 <Text style={styles.otpSubtitle}>Resend code</Text>
             </View>
             <View>
-                <CustomButton action={() => router.push("/log-in")}>
+                <CustomButton action={() => navigation.navigate("LogIn")}>
                     Verify
                 </CustomButton>
             </View>

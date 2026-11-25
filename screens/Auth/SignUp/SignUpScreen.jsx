@@ -7,8 +7,8 @@ import {
     TextInput,
 } from "react-native"
 
-// Expo
-import { router } from "expo-router";
+// React Navigation
+import { useNavigation } from "@react-navigation/native";
 
 // Custom Components
 import { CustomButton } from "../../../components/CustomButton/CustomButton";
@@ -21,6 +21,7 @@ import { CircleIcon } from "../../../components/icons/CircleIcon";
 import { colors } from "../../../constants/color";
 
 export const SignUpScreen = () => {
+    const navigation = useNavigation();
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -97,7 +98,7 @@ export const SignUpScreen = () => {
                     </View>
                 </View>
                 <View style={{ marginVertical: 24 }}>
-                    <CustomButton action={() => router.push("/verify-code")}>
+                    <CustomButton action={() => navigation.navigate("VerifyCode")}>
                         Create account
                     </CustomButton>
                 </View>

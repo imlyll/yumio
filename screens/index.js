@@ -3,3 +3,7 @@ export * from "./Auth/SignUp/SignUpScreen.jsx";
 export * from "./Auth/VerifyCode/VerifyCodeScreen.jsx";
 export * from "./Auth/LogIn/LogInScreen.jsx";
 export * from "./Auth/Preference/PreferenceScreen.jsx";
+export * from "./Onboarding/Onboarding1/Onboarding1Screen.jsx";
+export * from "./Onboarding/Onboarding2/Onboarding2Screen.jsx";
+export * from "./Onboarding/Onboarding3/Onboarding3Screen.jsx";
+export * from "./Splash/SplashScreen.jsx";

@@ -8,8 +8,8 @@ import {
     Image,
 } from "react-native"
 
-// Expo
-import { router } from "expo-router";
+// React Navigation
+import { useNavigation } from "@react-navigation/native";
 
 // Custom Components
 import { CustomButton } from "../../../components/CustomButton/CustomButton";
@@ -21,6 +21,7 @@ import { VisibilityIcon } from "../../../components/icons/VisibilityIcon";
 import { colors } from "../../../constants/color";
 
 export const LogInScreen = () => {
+    const navigation = useNavigation();
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -73,7 +74,7 @@ export const LogInScreen = () => {
                 <Text style={styles.forgetText}>Forgot password?</Text>
             </View>
             <View>
-                <CustomButton styles={{ marginBottom: 24 }} action={() => router.push("/preference")}>Log in</CustomButton>
+                <CustomButton styles={{ marginBottom: 24 }} action={() => navigation.navigate("Preference")}>Log in</CustomButton>
                 <Text style={{ textAlign: "center", fontSize: 16, color: colors.grayColor, fontFamily: "DMSansMedium" }}>Don't have an account? <Text style={{ color: colors.blackColor, fontFamily: "DMSansSemiBold" }}>Sign up</Text></Text>
             </View>
         </View>

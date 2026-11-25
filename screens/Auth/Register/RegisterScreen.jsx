@@ -8,8 +8,8 @@ import {
     TextInput,
 } from "react-native"
 
-// Expo
-import { router } from "expo-router";
+// React Navigation
+import { useNavigation } from "@react-navigation/native";
 
 // Custom Components
 import { CustomButton } from "../../../components/CustomButton/CustomButton";
@@ -22,6 +22,7 @@ import { ArrowBackIcon } from "../../../components/icons/ArrowBackIcon";
 import { colors } from "../../../constants/color";
 
 export const RegisterScreen = () => {
+    const navigation = useNavigation();
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -59,7 +60,7 @@ export const RegisterScreen = () => {
                 <Text style={{ color: colors.grayColor, fontFamily: "DMSansRegular" }}>By continuing, you agree to our <Text style={{ color: colors.blackColor, fontFamily: "DMSansRegular" }}>Privacy Policy.</Text></Text>
             </View>
             <View>
-                <CustomButton action={() => router.push("/sign-up")}>
+                <CustomButton action={() => navigation.navigate("SignUp")}>
                     Continue with email
                 </CustomButton>
             </View>

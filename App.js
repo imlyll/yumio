@@ -1,25 +1,26 @@
 // React > React Native > Expo > Package > Screens > Components > Styles > Image
 
 // Expo
-import { StatusBar } from 'expo-status-bar';
+import { StatusBar } from "expo-status-bar";
 
-// Screens
-import { RegisterScreen } from './screens';
-import { SignUpScreen } from './screens';
+// React Navigation
+import { NavigationContainer } from "@react-navigation/native";
+
+// Navigation
+import { RootNavigator } from "./navigation/RootNavigator";
 
 // Custom Hooks
-import { useCustomFonts } from "./hooks/useCustomFonts.jsx";
+import { useCustomFonts } from "./hooks/useCustomFonts";
 
 export default function App() {
+    const { loaded, error } = useCustomFonts();
 
-  const { loaded, error } = useCustomFonts();
+    if (!loaded && !error) return null;
 
-  if (!loaded && !error) return null;
-
-  return (
-    <>
-      <StatusBar style="auto" />
-      <RegisterScreen />
-    </>
-  );
+    return (
+        <NavigationContainer>
+            <StatusBar style="auto" />
+            <RootNavigator />
+        </NavigationContainer>
+    );
 }

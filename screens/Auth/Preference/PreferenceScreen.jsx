@@ -5,9 +5,6 @@ import {
     TouchableOpacity,
 } from "react-native"
 
-// Expo
-import { router } from "expo-router";
-
 // Custom Component
 import { CustomButton } from "../../../components/CustomButton/CustomButton";
 
