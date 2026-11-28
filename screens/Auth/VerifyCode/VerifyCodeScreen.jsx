@@ -29,7 +29,7 @@ export const VerifyCodeScreen = () => {
 
     const handleVerify = () => {
         if (type === "forgot") {
-            navigate("LogIn");
+            navigate("NewPassword");
         } else {
             navigate("LogIn");
         }

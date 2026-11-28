@@ -8,3 +8,4 @@ export * from "@screens/Auth/Onboarding/OnboardingScreen.jsx";
 export * from "@screens/Auth/Splash/SplashScreen.jsx";
 
 export * from "@screens/Auth/ForgotPassword/ForgotPasswordScreen.jsx";
+export * from "@screens/Auth/NewPassword/NewPasswordScreen.jsx";
