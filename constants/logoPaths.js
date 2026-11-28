@@ -1,4 +1,4 @@
-import { colors } from "./color";
+import { colors } from "@constants/color";
 
 // Animasiya sirasi: y, u, m, i, noqte, o, cengel
 export const logoPaths = [

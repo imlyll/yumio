@@ -8,21 +8,21 @@ import {
     TextInput,
 } from "react-native"
 
-// React Navigation
-import { useNavigation } from "@react-navigation/native";
+// Custom Hooks
+import { useNavigate } from "@hooks/useNavigate";
 
 // Custom Components
-import { CustomButton } from "../../../components/CustomButton/CustomButton";
-import { CheckBox } from "../../../components/CheckBox/CheckBox";
+import { CustomButton } from "@components/CustomButton/CustomButton";
+import { CheckBox } from "@components/CheckBox/CheckBox";
 
 // Icons
-import { ArrowBackIcon } from "../../../components/icons/ArrowBackIcon";
+import { ArrowBackIcon } from "@components/icons/ArrowBackIcon";
 
 // Constants
-import { colors } from "../../../constants/color";
+import { colors } from "@constants/color";
 
 export const RegisterScreen = () => {
-    const navigation = useNavigation();
+    const { navigate } = useNavigate();
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -30,14 +30,14 @@ export const RegisterScreen = () => {
                 <Text style={styles.headerRight}>Skip</Text>
             </View>
             <View style={styles.logoContainer}>
-                <Image style={styles.logo} source={require("../../../assets/image/logo.png")}></Image>
+                <Image style={styles.logo} source={require("@assets/image/logo.png")}></Image>
                 <Text style={styles.title}>
                     Welcome to Yumio
                 </Text>
             </View>
             <View>
                 <TouchableOpacity style={styles.googleButton}>
-                    <Image source={require("../../../assets/image/google.png")}></Image>
+                    <Image source={require("@assets/image/google.png")}></Image>
                     <Text style={styles.googleLabel}>
                         Continue with Google
                     </Text>
@@ -60,7 +60,7 @@ export const RegisterScreen = () => {
                 <Text style={{ color: colors.grayColor, fontFamily: "DMSansRegular" }}>By continuing, you agree to our <Text style={{ color: colors.blackColor, fontFamily: "DMSansRegular" }}>Privacy Policy.</Text></Text>
             </View>
             <View>
-                <CustomButton action={() => navigation.navigate("SignUp")}>
+                <CustomButton action={() => navigate("SignUp")}>
                     Continue with email
                 </CustomButton>
             </View>

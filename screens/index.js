@@ -1,9 +1,10 @@
-export * from "./Auth/Register/RegisterScreen.jsx";
-export * from "./Auth/SignUp/SignUpScreen.jsx";
-export * from "./Auth/VerifyCode/VerifyCodeScreen.jsx";
-export * from "./Auth/LogIn/LogInScreen.jsx";
-export * from "./Auth/Preference/PreferenceScreen.jsx";
-export * from "./Onboarding/Onboarding1/Onboarding1Screen.jsx";
-export * from "./Onboarding/Onboarding2/Onboarding2Screen.jsx";
-export * from "./Onboarding/Onboarding3/Onboarding3Screen.jsx";
-export * from "./Splash/SplashScreen.jsx";
+export * from "@screens/Auth/Register/RegisterScreen.jsx";
+export * from "@screens/Auth/SignUp/SignUpScreen.jsx";
+export * from "@screens/Auth/VerifyCode/VerifyCodeScreen.jsx";
+export * from "@screens/Auth/LogIn/LogInScreen.jsx";
+export * from "@screens/Auth/Preference/PreferenceScreen.jsx";
+
+export * from "@screens/Auth/Onboarding/OnboardingScreen.jsx";
+export * from "@screens/Auth/Splash/SplashScreen.jsx";
+
+export * from "@screens/Auth/ForgotPassword/ForgotPasswordScreen.jsx";

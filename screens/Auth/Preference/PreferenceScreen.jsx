@@ -6,14 +6,14 @@ import {
 } from "react-native"
 
 // Custom Component
-import { CustomButton } from "../../../components/CustomButton/CustomButton";
+import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icons
-import { EllipseIcon } from "../../../components/icons/EllipseIcon";
-import { EllipseActiveIcon } from "../../../components/icons/EllipseActiveIcon";
+import { EllipseIcon } from "@components/icons/EllipseIcon";
+import { EllipseActiveIcon } from "@components/icons/EllipseActiveIcon";
 
 // Import
-import { colors } from "../../../constants/color";
+import { colors } from "@constants/color";
 
 // Data
 const cuisines = [

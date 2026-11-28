@@ -8,17 +8,14 @@ import {
 } from "react-native";
 
 // Custom Components
-import { CustomButton } from "../CustomButton/CustomButton";
+import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icons
-import { EllipseIcon } from "../icons/EllipseIcon";
-import { EllipseActiveIcon } from "../icons/EllipseActiveIcon";
+import { EllipseIcon } from "@components/icons/EllipseIcon";
+import { EllipseActiveIcon } from "@components/icons/EllipseActiveIcon";
 
 // Constants
-import { colors } from "../../constants/color";
-
-// Data
-const dots = [0, 1, 2, 3];
+import { colors } from "@constants/color";
 
 export const OnboardingLayout = ({
     image,
@@ -27,9 +24,11 @@ export const OnboardingLayout = ({
     title,
     subtitle,
     activeIndex,
+    total,
     onSkip,
     onContinue,
 }) => {
+    const dots = Array.from({ length: total }, (_, i) => i);
     return (
         <View style={styles.container}>
             <View style={styles.header}>

@@ -7,15 +7,15 @@ import { Animated, Easing, StyleSheet, View } from "react-native";
 // SVG
 import Svg, { Path } from "react-native-svg";
 
-// React Navigation
-import { useNavigation } from "@react-navigation/native";
+// Custom Hooks
+import { useNavigate } from "@hooks/useNavigate";
 
 // Constants
-import { colors } from "../../constants/color";
-import { logoPaths } from "../../constants/logoPaths";
+import { colors } from "@constants/color";
+import { logoPaths } from "@constants/logoPaths";
 
 export const SplashScreen = () => {
-    const navigation = useNavigation();
+    const { replace } = useNavigate();
 
     const [values] = useState(() =>
         logoPaths.map(() => new Animated.Value(0))
@@ -38,11 +38,11 @@ export const SplashScreen = () => {
         ]);
 
         animation.start(({ finished }) => {
-            if (finished) navigation.replace("Onboarding1");
+            if (finished) replace("Onboarding");
         });
 
         return () => animation.stop();
-    }, [navigation, values]);
+    }, [replace, values]);
 
     return (
         <View style={styles.container}>

@@ -7,21 +7,21 @@ import {
     TextInput,
 } from "react-native"
 
-// React Navigation
-import { useNavigation } from "@react-navigation/native";
+// Custom Hooks
+import { useNavigate } from "@hooks/useNavigate";
 
 // Custom Components
-import { CustomButton } from "../../../components/CustomButton/CustomButton";
+import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icon
-import { VectorIcon } from "../../../components/icons/VectorIcon";
-import { CircleIcon } from "../../../components/icons/CircleIcon";
+import { VectorIcon } from "@components/icons/VectorIcon";
+import { CircleIcon } from "@components/icons/CircleIcon";
 
 // Constants
-import { colors } from "../../../constants/color";
+import { colors } from "@constants/color";
 
 export const SignUpScreen = () => {
-    const navigation = useNavigation();
+    const { navigate } = useNavigate();
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -98,7 +98,7 @@ export const SignUpScreen = () => {
                     </View>
                 </View>
                 <View style={{ marginVertical: 24 }}>
-                    <CustomButton action={() => navigation.navigate("VerifyCode")}>
+                    <CustomButton action={() => navigate("VerifyCode")}>
                         Create account
                     </CustomButton>
                 </View>

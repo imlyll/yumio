@@ -8,20 +8,20 @@ import {
     Image,
 } from "react-native"
 
-// React Navigation
-import { useNavigation } from "@react-navigation/native";
+// Custom Hooks
+import { useNavigate } from "@hooks/useNavigate";
 
 // Custom Components
-import { CustomButton } from "../../../components/CustomButton/CustomButton";
+import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icons
-import { VisibilityIcon } from "../../../components/icons/VisibilityIcon";
+import { VisibilityIcon } from "@components/icons/VisibilityIcon";
 
 // Constants
-import { colors } from "../../../constants/color";
+import { colors } from "@constants/color";
 
 export const LogInScreen = () => {
-    const navigation = useNavigation();
+    const { navigate } = useNavigate();
     return (
         <View style={styles.container}>
             <View style={styles.header}>
@@ -33,7 +33,7 @@ export const LogInScreen = () => {
             </View>
             <View>
                 <TouchableOpacity style={styles.googleButton}>
-                    <Image source={require("../../../assets/image/google.png")}></Image>
+                    <Image source={require("@assets/image/google.png")}></Image>
                     <Text style={styles.googleLabel}>
                         Continue with Google
                     </Text>
@@ -71,10 +71,10 @@ export const LogInScreen = () => {
                 </View>
             </View>
             <View style={styles.forget}>
-                <Text style={styles.forgetText}>Forgot password?</Text>
+                <Text style={styles.forgetText} onPress={() => navigate("ForgotPassword")}>Forgot password?</Text>
             </View>
             <View>
-                <CustomButton styles={{ marginBottom: 24 }} action={() => navigation.navigate("Preference")}>Log in</CustomButton>
+                <CustomButton styles={{ marginBottom: 24 }} action={() => navigate("Preference")}>Log in</CustomButton>
                 <Text style={{ textAlign: "center", fontSize: 16, color: colors.grayColor, fontFamily: "DMSansMedium" }}>Don't have an account? <Text style={{ color: colors.blackColor, fontFamily: "DMSansSemiBold" }}>Sign up</Text></Text>
             </View>
         </View>

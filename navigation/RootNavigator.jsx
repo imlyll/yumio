@@ -8,11 +8,10 @@ import {
     VerifyCodeScreen,
     LogInScreen,
     PreferenceScreen,
-    Onboarding1Screen,
-    Onboarding2Screen,
-    Onboarding3Screen,
+    OnboardingScreen,
     SplashScreen,
-} from "../screens";
+    ForgotPasswordScreen,
+} from "@screens/index";
 
 const Stack = createNativeStackNavigator();
 
@@ -22,10 +21,9 @@ export const RootNavigator = () => {
             initialRouteName="Splash"
             screenOptions={{ headerShown: false }}
         >
+            <Stack.Screen name="ForgotPassword" component={ForgotPasswordScreen} /> 
             <Stack.Screen name="Splash" component={SplashScreen} />
-            <Stack.Screen name="Onboarding1" component={Onboarding1Screen} />
-            <Stack.Screen name="Onboarding2" component={Onboarding2Screen} />
-            <Stack.Screen name="Onboarding3" component={Onboarding3Screen} />
+            <Stack.Screen name="Onboarding" component={OnboardingScreen} />
             <Stack.Screen name="Register" component={RegisterScreen} />
             <Stack.Screen name="SignUp" component={SignUpScreen} />
             <Stack.Screen name="VerifyCode" component={VerifyCodeScreen} />

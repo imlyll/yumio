@@ -6,7 +6,7 @@ import {
 } from "react-native";
 
 // Constants
-import { colors } from "../../constants/color";
+import { colors } from "@constants/color";
 
 export const CustomButton = ({ children, action, text, styles = {}, disabled = false }) => {
     return (

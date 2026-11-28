@@ -1,2 +1,2 @@
-export * from "./CheckBox/CheckBox";
-export * from "./CustomButton/CustomButton";
+export * from "@components/CheckBox/CheckBox";
+export * from "@components/CustomButton/CustomButton";

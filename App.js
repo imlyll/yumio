@@ -7,10 +7,10 @@ import { StatusBar } from "expo-status-bar";
 import { NavigationContainer } from "@react-navigation/native";
 
 // Navigation
-import { RootNavigator } from "./navigation/RootNavigator";
+import { RootNavigator } from "@navigation/RootNavigator";
 
 // Custom Hooks
-import { useCustomFonts } from "./hooks/useCustomFonts";
+import { useCustomFonts } from "@hooks/useCustomFonts";
 
 export default function App() {
     const { loaded, error } = useCustomFonts();

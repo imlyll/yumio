@@ -5,10 +5,10 @@ import { useState, useEffect } from "react"
 import { StyleSheet, TouchableOpacity } from "react-native"
 
 // Icons
-import { TickIcon } from "../icons/TickIcon"
+import { TickIcon } from "@components/icons/TickIcon"
 
 // Constants
-import { colors } from "../../constants/color"
+import { colors } from "@constants/color"
 
 export const CheckBox = () => {
     const [check, setCheck] = useState(false);

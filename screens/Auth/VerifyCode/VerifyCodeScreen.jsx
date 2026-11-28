@@ -8,23 +8,37 @@ import {
 } from "react-native"
 
 // React Navigation
-import { useNavigation } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
+
+// Custom Hooks
+import { useNavigate } from "@hooks/useNavigate";
 
 // Custom Components
-import { CustomButton } from "../../../components/CustomButton/CustomButton";
+import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icon
-import { ArrowBackIcon } from "../../../components/icons/ArrowBackIcon";
+import { ArrowBackIcon } from "@components/icons/ArrowBackIcon";
 
 // Constants
-import { colors } from "../../../constants/color";
+import { colors } from "@constants/color";
 
 export const VerifyCodeScreen = () => {
-    const navigation = useNavigation();
+    const { navigate, goBack } = useNavigate();
+    const route = useRoute();
+    const type = route.params?.type;
+
+    const handleVerify = () => {
+        if (type === "forgot") {
+            navigate("LogIn");
+        } else {
+            navigate("LogIn");
+        }
+    };
+
     return (
         <View style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity  onPress={() => navigation.goBack()}>
+                <TouchableOpacity  onPress={() => goBack()}>
                     <ArrowBackIcon />
                 </TouchableOpacity>
             </View>
@@ -43,7 +57,7 @@ export const VerifyCodeScreen = () => {
                 <Text style={styles.otpSubtitle}>Resend code</Text>
             </View>
             <View>
-                <CustomButton action={() => navigation.navigate("LogIn")}>
+                <CustomButton action={handleVerify}>
                     Verify
                 </CustomButton>
             </View>
