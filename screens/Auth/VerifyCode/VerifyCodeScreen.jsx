@@ -17,7 +17,7 @@ import { useNavigate } from "@hooks/useNavigate";
 import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icon
-import { ArrowBackIcon } from "@components/icons/ArrowBackIcon";
+import { ArrowBackIcon } from "@assets/icons/ArrowBackIcon";
 
 // Constants
 import { colors } from "@constants/color";

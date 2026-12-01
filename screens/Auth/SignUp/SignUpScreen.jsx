@@ -14,8 +14,8 @@ import { useNavigate } from "@hooks/useNavigate";
 import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icon
-import { VectorIcon } from "@components/icons/VectorIcon";
-import { CircleIcon } from "@components/icons/CircleIcon";
+import { VectorIcon } from "@assets/icons/VectorIcon";
+import { CircleIcon } from "@assets/icons/CircleIcon";
 
 // Constants
 import { colors } from "@constants/color";

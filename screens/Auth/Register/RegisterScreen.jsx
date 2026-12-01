@@ -16,7 +16,7 @@ import { CustomButton } from "@components/CustomButton/CustomButton";
 import { CheckBox } from "@components/CheckBox/CheckBox";
 
 // Icons
-import { ArrowBackIcon } from "@components/icons/ArrowBackIcon";
+import { ArrowBackIcon } from "@assets/icons/ArrowBackIcon";
 
 // Constants
 import { colors } from "@constants/color";

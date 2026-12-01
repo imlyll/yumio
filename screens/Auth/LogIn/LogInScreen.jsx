@@ -15,7 +15,7 @@ import { useNavigate } from "@hooks/useNavigate";
 import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icons
-import { VisibilityIcon } from "@components/icons/VisibilityIcon";
+import { VisibilityIcon } from "@assets/icons/VisibilityIcon";
 
 // Constants
 import { colors } from "@constants/color";

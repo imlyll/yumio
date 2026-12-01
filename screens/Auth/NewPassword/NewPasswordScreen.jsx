@@ -7,17 +7,22 @@ import {
     TouchableOpacity,
 } from "react-native";
 
+// Custom hooks
+import { useNavigate } from "@hooks/useNavigate";
+
 // Custom Components
 import { CustomButton } from "@components/index";
 
 // Icons
-import { VisibilityIcon } from "@components/icons/VisibilityIcon";
-import { CircleIcon } from "@components/icons/CircleIcon";
+import { VisibilityIcon } from "@assets/icons/VisibilityIcon";
+import { CircleIcon } from "@assets/icons/CircleIcon";
 
 // Components
 import { colors } from "@constants/color";
 
 export const NewPasswordScreen = () => {
+    const { navigate } = useNavigate();
+
     return (
         <View style={styles.container}>
             <View style={styles.titleContainer}>
@@ -90,7 +95,7 @@ export const NewPasswordScreen = () => {
                 </View>
             </View>
             <View style={{ marginTop: 48 }}>
-                <CustomButton>
+                <CustomButton action={() => navigate("PasswordReset")}>
                     Change my password
                 </CustomButton>
             </View>

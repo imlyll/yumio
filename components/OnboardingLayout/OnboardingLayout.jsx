@@ -11,8 +11,8 @@ import {
 import { CustomButton } from "@components/CustomButton/CustomButton";
 
 // Icons
-import { EllipseIcon } from "@components/icons/EllipseIcon";
-import { EllipseActiveIcon } from "@components/icons/EllipseActiveIcon";
+import { EllipseIcon } from "@assets/icons/EllipseIcon";
+import { EllipseActiveIcon } from "@assets/icons/EllipseActiveIcon";
 
 // Constants
 import { colors } from "@constants/color";

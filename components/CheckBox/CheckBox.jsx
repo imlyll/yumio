@@ -5,7 +5,7 @@ import { useState, useEffect } from "react"
 import { StyleSheet, TouchableOpacity } from "react-native"
 
 // Icons
-import { TickIcon } from "@components/icons/TickIcon"
+import { TickIcon } from "@assets/icons/TickIcon"
 
 // Constants
 import { colors } from "@constants/color"
