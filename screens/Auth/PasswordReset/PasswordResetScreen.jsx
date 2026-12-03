@@ -21,6 +21,8 @@ import { SuccessIcon } from "@assets/icons/SuccessIcon";
 import { colors } from "@constants/color";
 
 export const PasswordResetScreen = () => {
+    const { navigate } = useNavigate();
+
     return (
         <View style={styles.container}>
             <View style={styles.success}>
@@ -31,7 +33,7 @@ export const PasswordResetScreen = () => {
                 <Text style={styles.subtitle}>Your password has been reset successfully. You can now sign in with your new password.</Text>
             </View>
             <View style={{ marginTop: 82 }}>
-                <CustomButton>
+                <CustomButton action={() => navigate("ProfileGuest")}>
                     Log in
                 </CustomButton>
             </View>

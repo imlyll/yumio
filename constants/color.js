@@ -9,4 +9,5 @@ export const colors = {
     whiteColor: "#fff",
     grayBackgroundColor: "#E0E0E0",
     grayTitleColor: "#757575",
+    bottomTabBar: "rgba(255, 255, 255, 0.95)",
 }
