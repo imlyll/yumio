@@ -1,3 +1,6 @@
+// React
+import { useRef, useState } from "react";
+
 // React Native
 import {
     Text,
@@ -27,6 +30,37 @@ export const VerifyCodeScreen = () => {
     const route = useRoute();
     const type = route.params?.type;
 
+    const COUNT = 4;
+    const refs = [...new Array(COUNT)].map(() => useRef());
+    const [states, setStates] = useState(Object.assign({}, [...new Array(COUNT)]));
+    const [focusedIndex, setFocusedIndex] = useState(0);
+
+    const handleText = (text, i) => {
+        if (text === "") {
+            setStates({ ...states, [i]: "" });
+            if (i > 0) refs[i - 1].current.focus();
+            return:
+        }
+
+        if (!["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].includes(text)) {
+            setStates({ ...states, [i]: "" });
+        } else {
+            setStates({ ...states, [i]: text });
+            if (i < COUNT - 1) {
+                refs[i + 1].current.focus();
+            } else {
+                refs[i].current.blur();
+            }
+        }
+    };
+
+    const handleKeyPress = (e, i) => {
+        if (e.nativeEvent.key === "Backspace" && !states[i] && i > 0) {
+            setStates({ ...states, [i - 1]: "" });
+            refs[i - 1].current.focus();
+        }
+    };
+
     const handleVerify = () => {
         if (type === "forgot") {
             navigate("NewPassword");
@@ -35,10 +69,16 @@ export const VerifyCodeScreen = () => {
         }
     };
 
+    const getBorderColor = (i) => {
+        if (focusedIndex === i) return colors.dangerColor;
+        if (states[i]) return colors.secondaryColor;
+        return colors.borderColor;
+    }
+
     return (
         <View style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity  onPress={() => goBack()}>
+                <TouchableOpacity onPress={() => goBack()}>
                     <ArrowBackIcon />
                 </TouchableOpacity>
             </View>
@@ -47,10 +87,22 @@ export const VerifyCodeScreen = () => {
                 <Text style={styles.subtitle}>Please enter the code we just sent to email example@gmail.com</Text>
             </View>
             <View style={styles.otpRow}>
-                <TextInput style={styles.otpBox} placeholder="-" placeholderTextColor={colors.grayColor} keyboardType="number-pad" maxLength={1}></TextInput>
-                <TextInput style={styles.otpBox} placeholder="-" placeholderTextColor={colors.grayColor} keyboardType="number-pad" maxLength={1}></TextInput>
-                <TextInput style={styles.otpBox} placeholder="-" placeholderTextColor={colors.grayColor} keyboardType="number-pad" maxLength={1}></TextInput>
-                <TextInput style={styles.otpBox} placeholder="-" placeholderTextColor={colors.grayColor} keyboardType="number-pad" maxLength={1}></TextInput>
+                {[...new Array(COUNT)].map((_, i) => (
+                    <TextInput
+                        key={i}
+                        ref={refs[i]}
+                        value={states[i]}
+                        onChangeText={(text) => handleText(text, i)}
+                        onFocus={() => setFocusedIndex(i)}
+                        keyboardType="number-pad"
+                        maxLength={1}
+                        placeholder="-"
+                        placeholderTextColor={colors.grayColor}
+                        onBlur={() => setFocusedIndex(null)}
+                        onKeyPress={(e) => handleKeyPress(e, i)}
+                        style={[styles.otpBox, { borderColor: getBorderColor(i) }]}
+                    />
+                ))}
             </View>
             <View style={styles.otpText}>
                 <Text style={styles.otpTitle}>Don’t receive OTP?</Text>
@@ -109,7 +161,7 @@ const styles = StyleSheet.create({
         borderRadius: 8,
         borderColor: colors.borderColor,
         textAlign: "center",
-        fontSize: 20,
+        fontSize: 16,
         fontFamily: "DMSansMedium",
         color: colors.blackColor,
     },
@@ -131,5 +183,8 @@ const styles = StyleSheet.create({
         color: colors.grayColor,
         borderBottomWidth: 0.6,
         borderBottomColor: colors.grayColor,
+    },
+    otpBoxFocused: {
+        borderColor: colors.blackColor
     }
 })
