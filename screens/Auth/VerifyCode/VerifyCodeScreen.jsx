@@ -1,6 +1,3 @@
-// React
-import { useRef, useState } from "react";
-
 // React Native
 import {
     Text,
@@ -15,6 +12,7 @@ import { useRoute } from "@react-navigation/native";
 
 // Custom Hooks
 import { useNavigate } from "@hooks/useNavigate";
+import { useOtpInput } from "@hooks/useOtpInput";
 
 // Custom Components
 import { CustomButton } from "@components/CustomButton/CustomButton";
@@ -31,49 +29,16 @@ export const VerifyCodeScreen = () => {
     const type = route.params?.type;
 
     const COUNT = 4;
-    const refs = [...new Array(COUNT)].map(() => useRef());
-    const [states, setStates] = useState(Object.assign({}, [...new Array(COUNT)]));
-    const [focusedIndex, setFocusedIndex] = useState(0);
-
-    const handleText = (text, i) => {
-        if (text === "") {
-            setStates({ ...states, [i]: "" });
-            if (i > 0) refs[i - 1].current.focus();
-            return:
-        }
-
-        if (!["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"].includes(text)) {
-            setStates({ ...states, [i]: "" });
-        } else {
-            setStates({ ...states, [i]: text });
-            if (i < COUNT - 1) {
-                refs[i + 1].current.focus();
-            } else {
-                refs[i].current.blur();
-            }
-        }
-    };
-
-    const handleKeyPress = (e, i) => {
-        if (e.nativeEvent.key === "Backspace" && !states[i] && i > 0) {
-            setStates({ ...states, [i - 1]: "" });
-            refs[i - 1].current.focus();
-        }
-    };
+    const { code, isComplete, getInputProps, getBorderColor } = useOtpInput(COUNT);
 
     const handleVerify = () => {
+        if (!isComplete) return;
         if (type === "forgot") {
             navigate("NewPassword");
         } else {
             navigate("LogIn");
         }
     };
-
-    const getBorderColor = (i) => {
-        if (focusedIndex === i) return colors.dangerColor;
-        if (states[i]) return colors.secondaryColor;
-        return colors.borderColor;
-    }
 
     return (
         <View style={styles.container}>
@@ -90,16 +55,9 @@ export const VerifyCodeScreen = () => {
                 {[...new Array(COUNT)].map((_, i) => (
                     <TextInput
                         key={i}
-                        ref={refs[i]}
-                        value={states[i]}
-                        onChangeText={(text) => handleText(text, i)}
-                        onFocus={() => setFocusedIndex(i)}
-                        keyboardType="number-pad"
-                        maxLength={1}
+                        {...getInputProps(i)}
                         placeholder="-"
                         placeholderTextColor={colors.grayColor}
-                        onBlur={() => setFocusedIndex(null)}
-                        onKeyPress={(e) => handleKeyPress(e, i)}
                         style={[styles.otpBox, { borderColor: getBorderColor(i) }]}
                     />
                 ))}
@@ -184,7 +142,4 @@ const styles = StyleSheet.create({
         borderBottomWidth: 0.6,
         borderBottomColor: colors.grayColor,
     },
-    otpBoxFocused: {
-        borderColor: colors.blackColor
-    }
 })
